@@ -586,6 +586,121 @@
             pointer-events: none;
             z-index: 1;
         }
+
+        .portrait-layout,
+        .job-search-grid,
+        .interview-layout {
+            display: grid;
+            width: 100%;
+        }
+
+        .portrait-layout {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(1rem, 3vw, 2rem);
+        }
+
+        .candidate-portrait {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .job-search-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .interview-layout {
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: clamp(0.75rem, 2vw, 1.5rem);
+        }
+
+        .interview-arrow {
+            align-self: center;
+            justify-self: center;
+            color: #ff9900;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .hint-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 65vh;
+            object-fit: contain;
+        }
+
+        .slide[data-slide="6"],
+        .slide[data-slide="7"],
+        .slide[data-slide="11"],
+        .slide[data-slide="12"] {
+            margin-block: auto;
+        }
+
+        .orange-break-slide.questions-slide.active {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            grid-template-rows: minmax(0, 1fr);
+            align-items: end;
+            gap: 0;
+            min-height: 16rem;
+        }
+
+        .questions-slide .text-container {
+            padding: 0 0 clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+        }
+
+        .questions-slide h1 {
+            font-size: clamp(2rem, 5.5vw, 4.375rem) !important;
+        }
+
+        .questions-illustration {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: right bottom;
+            z-index: 2;
+        }
+
+        @media (max-width: 850px) {
+            .job-search-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .portrait-layout,
+            .interview-layout,
+            .orange-break-slide.questions-slide.active {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .interview-arrow {
+                transform: rotate(90deg);
+            }
+
+            .orange-break-slide.questions-slide.active {
+                grid-template-rows: auto minmax(0, 1fr);
+                align-items: end;
+            }
+
+            .questions-slide .text-container {
+                padding: 1.5rem 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .job-search-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
     </style>
 </head>
 <body>
@@ -685,13 +800,11 @@
                 </div>
             </div>
                 <div class="slide" data-slide="6">
-                <h2 style="font-size: 2.8rem; font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Портрет кандидата</h2>
+                <h2 style="font-size: clamp(1.75rem, 5vw, 2.8rem); font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Портрет кандидата</h2>
                 
-                <div style="display: flex; width: 100%; align-items: center; justify-content: flex-start; gap: 30px;">
-                    <div style="flex: 0 0 420px; display: flex; align-items: flex-end;">
-                        <img src="../images/marina.jpeg" alt="Pointing Illustration" style="width: 100%; height: auto; object-fit: contain;">
-                    </div>
-                    <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; max-width: 500px;">
+                <div class="portrait-layout">
+                    <img src="../images/marina.jpeg" alt="Портрет Марины" class="candidate-portrait">
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
                         <div style="background: #ffffff; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; padding: 14px 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
                             <span style="font-size: 1.8rem; min-width: 35px; text-align: center;">👤</span>
                             <p style="margin: 0; font-size: 1.05rem; line-height: 1.3; color: #333;">
@@ -720,8 +833,8 @@
                 </div>
             </div>
             <div class="slide" data-slide="7">
-                <h2 style="font-size: 2.8rem; font-weight: 800; color: #1a1a1a; margin-bottom: 30px; text-align: left;">Первые шаги поиска работы
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%;">
+                <h2 style="font-size: clamp(1.75rem, 5vw, 2.8rem); font-weight: 800; color: #1a1a1a; text-align: left;">Первые шаги поиска работы</h2>
+                <div class="job-search-grid">
                     <div style="background: #ffffff; border: 1px solid #eef0f2; border-radius: 12px; padding: 18px; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
                         <div style="flex-shrink: 0; width: 40px; height: 40px; background: #ff9900; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; border-radius: 6px;">🎯</div>
                         <div style="font-size: 1rem; font-weight: 600; color: #1a1a1a; line-height: 1.2;">Цель и мотивация</div>
@@ -845,9 +958,9 @@
                 </div>
             </div>
             <div class="slide" data-slide="11">
-                <h2 style="font-size: 2.8rem; font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Собеседования</h2>
-                <div style="display: flex; width: 100%; align-items: stretch; justify-content: space-between; gap: 20px; background: transparent;">
-                    <div style="flex: 1; background: #ffffff; border: 1px solid #eef0f2; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 5px solid #1a1a1a;">
+                <h2 style="font-size: clamp(1.75rem, 5vw, 2.8rem); font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Собеседования</h2>
+                <div class="interview-layout">
+                    <div style="background: #ffffff; border: 1px solid #eef0f2; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 5px solid #1a1a1a;">
                         <h3 style="font-size: 1.5rem; color: #ff9900; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
                             <span style="font-size: 1.8rem;">🔍</span> Какие бывают?
                         </h3>
@@ -866,50 +979,48 @@
                             </li>
                         </ul>
                     </div>
-                </div>
-                <div style="display: flex; align-items: center; justify-content: center; color: #ff9900; font-size: 2.5rem; font-weight: 800;">
-                    →
-                </div>
-                <div style="flex: 1; background: #ffffff; border: 1px solid #eef0f2; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 5px solid #ff9900;">
-                    <h3 style="font-size: 1.5rem; color: #1a1a1a; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
-                        <span style="font-size: 1.8rem;">💡</span> Что сработает на каждом этапе?
-                    </h3>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding: 0;">
-                        <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
-                            Структурированная и грамотная речь;
-                        </li>
-                        <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
-                            Ответы только по делу, без лишних деталей;
-                        </li>
-                        <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
-                            Взвешенные реакции на вопросы и комментарии;
-                        </li>
-                        <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
-                            Заранее подготовленный текст для "суфлера";
-                        </li>
-                    </ul>
+                    <span class="interview-arrow" aria-hidden="true">→</span>
+                    <div style="background: #ffffff; border: 1px solid #eef0f2; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 5px solid #ff9900;">
+                        <h3 style="font-size: 1.5rem; color: #1a1a1a; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <span style="font-size: 1.8rem;">💡</span> Что сработает на каждом этапе?
+                        </h3>
+                        <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; padding: 0;">
+                            <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
+                                Структурированная и грамотная речь;
+                            </li>
+                            <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
+                                Ответы только по делу, без лишних деталей;
+                            </li>
+                            <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
+                                Взвешенные реакции на вопросы и комментарии;
+                            </li>
+                            <li style="background: rgba(255, 153, 0, 0.05); padding: 10px 15px; border-radius: 10px; font-size: 1rem; color: #1a1a1a; border-left: 3px solid #ff9900;">
+                                Заранее подготовленный текст для "суфлера";
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-                        <div class="slide" data-slide="12">
-                <h1 style="font-size: 2.8rem; font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Волнение перед собеседованием</h1>
+            <div class="slide" data-slide="12">
+                <h1 style="font-size: clamp(1.75rem, 5vw, 2.8rem); font-weight: 800; color: #1a1a1a; margin-bottom: 5px; text-align: left;">Волнение перед собеседованием</h1>
                 
                 <p style="font-size: 1.2rem; color: #666; margin-bottom: 25px; font-weight: 600;">Техники работы со стрессом</p>
 
                 <ul class="plan-list">
                 <li>
                     <span>Дыхание по квадрату</span>
-                    <button class="hint-btn" data-hint="hint-12-1">?</button>
-                    <div class="hint-popup" id="hint-cover-2">
-                        <button class="hint-close">&times;</button>
-                        <img src="../images/breath.jpg" alt="Актив" class="hint-image">
+                    <button class="hint-btn" data-hint="hint-12-1" aria-label="Показать схему дыхания по квадрату">?</button>
+                    <div class="hint-popup" id="hint-12-1">
+                        <button class="hint-close" aria-label="Закрыть">&times;</button>
+                        <img src="../images/breath.jpg" alt="Схема дыхания по квадрату" class="hint-image">
                     </div>
                 </li>
                 <li>
                     <span>5-4-3-2-1</span>
-                    <button class="hint-btn" data-hint="hint-12-2">?</button>
-                    <div class="hint-popup" id="hint-cover-2">
-                        <button class="hint-close">&times;</button>
-                        <img src="../images/stress.jpg" alt="Актив" class="hint-image">
+                    <button class="hint-btn" data-hint="hint-12-2" aria-label="Показать упражнение 5-4-3-2-1">?</button>
+                    <div class="hint-popup" id="hint-12-2">
+                        <button class="hint-close" aria-label="Закрыть">&times;</button>
+                        <img src="../images/stress.jpg" alt="Упражнение 5-4-3-2-1" class="hint-image">
                     </div>
                 </li>
             </ul>
@@ -940,10 +1051,9 @@
                         </div>
                     </div>
                 </div>
-                </div>
             </div>
 
-            <div class="slide orange-break-slide" data-slide="14">
+            <div class="slide orange-break-slide questions-slide" data-slide="14">
                 <svg class="waves-decor" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <g opacity="0.4" stroke="white" stroke-width="1">
                         <path d="M1280 400C1100 350 900 200 850 0" />
@@ -961,10 +1071,10 @@
                         <path d="M0 420C230 470 430 620 480 720" />
                     </g>
                 </svg>
-                <img src="../images/congrats.png" alt="Pointing Illustration" style="position: absolute; right: 5%; bottom: 0; max-height: 52vh; width: auto; object-fit: contain; z-index: 2; pointer-events: none;">
                 <div class="text-container">
                     <h1>Вопросы</h1>
                 </div>
+                <img src="../images/congrats.png" alt="Марина с предложением о работе" class="questions-illustration">
             </div>
         </div>
     <footer class="footer">
